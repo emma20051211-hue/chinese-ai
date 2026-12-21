@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>教材比對資料庫／等級查詢入口</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    textarea, select { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; margin-right: 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+    .links { background: #eef6f2; padding: 0.9rem 1.1rem; border-radius: 6px; margin-bottom: 1.2rem; }
+    .links a { display: block; margin: 0.35rem 0; color: #1d5c48; font-weight: 600; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>教材比對資料庫／等級查詢入口</h1>
+
+  <div class="links">
+    <strong>官方詞彙與分級參考連結：</strong>
+    <a href="https://coct.naer.edu.tw/" target="_blank">▸ 國家教育研究院｜臺灣華語文能力基準（TBCL）整合查詢</a>
+    <a href="https://dict.revised.moe.edu.tw/" target="_blank">▸ 教育部《重編國語辭典修訂本》</a>
+  </div>
+
+  <label>貼上想比對的生詞或短文
+    <textarea id="content" rows="4">雖然今天的預約排得很滿，但是我們還是幫您安排在下午三點，請您再確認一下時間。</textarea>
+  </label>
+  <label>目標學習者程度
+    <select id="level">
+      <option>入門／基礎（TBCL 第 1–2 級）</option>
+      <option selected>進階（TBCL 第 3–4 級）</option>
+      <option>高階（TBCL 第 5 級以上）</option>
+    </select>
+  </label>
+  <button onclick="make()">產生比對指令</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+
+  <script>
+    function make() {
+      const content = document.getElementById('content').value.trim();
+      const level = document.getElementById('level').value;
+      document.getElementById('out').textContent =
+`請擔任華語教材編審助教，依據「臺灣華語文能力基準（TBCL）」概念，檢查以下文本是否適合「${level}」學習者：
+
+【待檢查文本】
+${content}
+
+請輸出：
+1. 列出可能超出目標等級的詞彙或語法點（標註預估難度）。
+2. 提供「更符合目標等級」的平易改寫版本。
+3. 說明哪些詞彙建議保留為本課核心生詞。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

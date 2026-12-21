@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>課堂 5 分鐘暖身／收尾任務卡</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input, select { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; margin-right: 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>課堂 5 分鐘暖身／收尾任務卡</h1>
+  <label>本課主題<input id="topic" value="旅行交通與訂票"></label>
+  <label>使用時機
+    <select id="phase">
+      <option value="warmup" selected>課前 5 分鐘暖身（喚起舊經驗、降低焦慮）</option>
+      <option value="cooldown">課後 5 分鐘收尾（快速檢核、留白反思）</option>
+    </select>
+  </label>
+  <label>班級人數／型態<input id="classType" value="3–6 人小班，線上或實體皆可"></label>
+  <button onclick="make()">產生任務卡提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const topic = document.getElementById('topic').value.trim();
+      const phase = document.getElementById('phase').value;
+      const classType = document.getElementById('classType').value.trim();
+      const label = phase === 'warmup' ? '課前 5 分鐘暖身' : '課後 5 分鐘收尾';
+      document.getElementById('out').textContent =
+`請擔任華語教學設計助教，針對「${topic}」主題，設計 3 張「${label}」互動任務卡。
+班級型態：${classType}
+
+要求：
+1. 每張卡控制在 5 分鐘內可完成，規則簡單、不需要事先印長篇講義。
+2. 標註「任務目標、學生行動、老師引導句」。
+3. 優先保留低壓力、可輪流開口的活動，避免讓初學者尷尬。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

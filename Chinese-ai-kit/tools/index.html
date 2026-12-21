@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 輔助華語備課系統｜匿名作品集</title>
+  <style>
+    :root { --bg: #f7f5f0; --card: #ffffff; --text: #1f2421; --muted: #5c6660; --accent: #1d5c48; --border: #e2dfd7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans TC", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--accent); color: #fff; padding: 2.2rem 1.25rem; text-align: center; }
+    header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
+    main { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+    .notice { background: #eef6f2; border-left: 4px solid var(--accent); padding: 0.9rem 1.1rem; border-radius: 6px; margin-bottom: 1.75rem; font-size: 0.95rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 0.9rem; border-bottom: 2px solid var(--border); padding-bottom: 0.35rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 0.78rem; padding: 0.18rem 0.55rem; border-radius: 999px; background: #e8efe9; color: var(--accent); font-weight: 600; margin-bottom: 0.5rem; }
+    .card h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: 0.92rem; }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    a.btn { text-decoration: none; font-size: 0.88rem; padding: 0.45rem 0.8rem; border-radius: 8px; font-weight: 600; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: #faf9f6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI 輔助華語備課系統（匿名參賽版）</h1>
+    <p>多媒體與華語教學期末競賽｜個人整合入口（不含任何個人識別資訊）</p>
+  </header>
+  <main>
+    <div class="notice">
+      盲測說明：本系統採匿名展示，未揭露任何姓名或學號。共整合 5 項基礎必備工具與 3 項自創工具（合計 8 項）。
+    </div>
+
+    <h2>一、基礎必備 5 項工具</h2>
+    <div class="grid">
+      <article class="card">
+        <div><span class="badge">必備 01</span><h3>生詞簡報製作提示詞生成器</h3><p>輸入生詞與程度，一鍵產出簡報大綱與逐頁提示詞。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/vocab-prompt.html">開啟工具</a><a class="btn btn-ghost" href="./tools/vocab-prompt.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">必備 02</span><h3>語法點簡報製作提示詞生成器</h3><p>針對句型結構、偏誤提醒與情境造句，生成教學簡報指令。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/grammar-prompt.html">開啟工具</a><a class="btn btn-ghost" href="./tools/grammar-prompt.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">必備 03</span><h3>生詞示意表徵圖／影片生成器</h3><p>產出低干擾示意圖提示詞或 10 秒短影片分鏡腳本。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/visual-cue.html">開啟工具</a><a class="btn btn-ghost" href="./tools/visual-cue.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">必備 04</span><h3>教材比對資料庫／等級查詢入口</h3><p>整合 TBCL／辭典外部查詢連結，並產出文本難度比對指令。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/level-checker.html">開啟工具</a><a class="btn btn-ghost" href="./tools/level-checker.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">必備 05</span><h3>Information Gap 工作單生成器</h3><p>生成 A/B 雙人資訊差口說工作單、任務規則與檢核表。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/info-gap.html">開啟工具</a><a class="btn btn-ghost" href="./tools/info-gap.html" target="_blank">新視窗</a></div>
+      </article>
+    </div>
+
+    <h2>二、進階決勝自創工具（3 項，總計 8 工具）</h2>
+    <div class="grid">
+      <article class="card">
+        <div><span class="badge">自創 A</span><h3>形近字／部件辨析對照卡生成器</h3><p>針對易混字組產出部件差異表、記憶口訣與快問快答。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/hanzi-contrast.html">開啟工具</a><a class="btn btn-ghost" href="./tools/hanzi-contrast.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">自創 B</span><h3>語氣詞與禮貌度情境轉換器</h3><p>將同一句話轉為聊天、課堂、職場三種語氣並附風險提醒。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/register-shift.html">開啟工具</a><a class="btn btn-ghost" href="./tools/register-shift.html" target="_blank">新視窗</a></div>
+      </article>
+      <article class="card">
+        <div><span class="badge">自創 C</span><h3>課堂 5 分鐘暖身／收尾任務卡</h3><p>依主題產出低壓力的課前暖身或課後收尾互動卡。</p></div>
+        <div class="actions"><a class="btn btn-primary" href="./tools/warmup-cards.html">開啟工具</a><a class="btn btn-ghost" href="./tools/warmup-cards.html" target="_blank">新視窗</a></div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

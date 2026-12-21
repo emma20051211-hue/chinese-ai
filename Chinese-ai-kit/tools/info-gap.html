@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>Information Gap（資訊差）工作單生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input, select, textarea { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; margin-right: 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Information Gap（資訊差）工作單生成器</h1>
+  <label>學習者程度
+    <select id="level">
+      <option>初級（A1–A2）</option>
+      <option selected>中級（B1）</option>
+      <option>中高級（B2）</option>
+    </select>
+  </label>
+  <label>練習情境／主題<input id="topic" value="跟朋友約週末看電影與吃飯"></label>
+  <label>目標句型或詞彙（逗號分開）<input id="target" value="有空, 改天, 決定, 提早"></label>
+  <button onclick="make()">產生工作單提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const level = document.getElementById('level').value;
+      const topic = document.getElementById('topic').value.trim();
+      const target = document.getElementById('target').value.trim();
+      document.getElementById('out').textContent =
+`請擔任華語教學設計助教，為「${level}」學習者設計一份「Information Gap（資訊差）」雙人配對口說工作單。
+主題情境：${topic}
+目標詞彙／句型：${target}
+
+請產出：
+1. 【學生 A 的資訊卡】：列出 A 已知的資訊，以及需要向 B 詢問的空白欄位（用表格或條列呈現）。
+2. 【學生 B 的資訊卡】：列出 B 已知的資訊，與 A 互補，並保留需要向 A 詢問的空白欄位。
+3. 【任務規則】：說明雙方不能偷看對方卡片，必須使用目標句型完成資訊核對與最終決定。
+4. 【教師檢核表】：列出 3 個可用來確認學生是否達成溝通任務的標準。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

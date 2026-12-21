@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>語法點簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    input, select { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <label>目標語法點／句型<input id="grammar" value="雖然……，但是……"></label>
+  <label>程度
+    <select id="level">
+      <option>初級</option>
+      <option selected>中級</option>
+      <option>中高級</option>
+    </select>
+  </label>
+  <label>教學情境<input id="context" value="討論天氣與出門計畫"></label>
+  <button onclick="make()">產生提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const grammar = document.getElementById('grammar').value.trim();
+      const level = document.getElementById('level').value;
+      const context = document.getElementById('context').value.trim();
+      document.getElementById('out').textContent =
+`請幫我製作「${level}」華語語法教學簡報大綱與逐頁提示詞。
+目標語法：${grammar}
+教學情境：${context}
+要求：
+1. 用白話說明功能與句型結構，並提供肯定/否定或常見變化。
+2. 舉出 2 句自然口語例句，以及 1 個學習者常見偏誤與修正。
+3. 最後加 1 題情境造句練習，簡報每頁字數精簡。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

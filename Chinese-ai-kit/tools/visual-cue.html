@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>生詞示意表徵圖／影片生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    input, select { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>生詞示意表徵圖／影片生成器</h1>
+  <label>目標生詞<input id="word" value="排隊"></label>
+  <label>詞義／情境說明<input id="meaning" value="在飲料店照順序站成一排等點餐"></label>
+  <label>產出類型
+    <select id="mode">
+      <option value="image" selected>AI 示意圖提示詞</option>
+      <option value="video">短影片分鏡腳本（約 10 秒）</option>
+    </select>
+  </label>
+  <label>視覺風格
+    <select id="style">
+      <option selected>簡潔扁平插畫（低干擾、適合投影片）</option>
+      <option>寫實生活照片風</option>
+      <option>可愛手繪筆記風</option>
+    </select>
+  </label>
+  <button onclick="make()">產生提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const word = document.getElementById('word').value.trim();
+      const meaning = document.getElementById('meaning').value.trim();
+      const mode = document.getElementById('mode').value;
+      const style = document.getElementById('style').value;
+      const text = mode === 'image'
+        ? `請為華語生詞「${word}」生成一張教學示意圖提示詞。\n情境：${meaning}\n風格：${style}\n要求：\n1. 主體動作清楚、背景單純、避免多餘文字或浮水印。\n2. 避免文化刻板印象，符合日常自然情境。\n3. 額外提供一句可搭配投影片的簡短圖說。`
+        : `請為華語生詞「${word}」設計一支 10 秒教學短影片分鏡腳本。\n情境：${meaning}\n風格：${style}\n要求：\n1. 分成 3 個鏡頭（0-3 秒、3-7 秒、7-10 秒），說明畫面動作與運鏡。\n2. 附上 1 句自然口語旁白與對應字幕。\n3. 最後提醒 1 個讓學生一眼看懂詞義的視覺重點。`;
+      document.getElementById('out').textContent = text;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

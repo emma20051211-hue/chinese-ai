@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>形近字／部件辨析對照卡生成器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input, select { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; margin-right: 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>形近字／部件辨析對照卡生成器</h1>
+  <label>易混字組（逗號分開）<input id="chars" value="己, 已, 巳"></label>
+  <label>學習者程度
+    <select id="level">
+      <option>初級（A1–A2）</option>
+      <option selected>中級（B1）</option>
+      <option>中高級（B2）</option>
+    </select>
+  </label>
+  <label>母語背景提醒（可選）<input id="l1" value="日語／英語母語者，常混淆筆畫開口與長度"></label>
+  <button onclick="make()">產生辨析卡提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const chars = document.getElementById('chars').value.trim();
+      const level = document.getElementById('level').value;
+      const l1 = document.getElementById('l1').value.trim();
+      document.getElementById('out').textContent =
+`請擔任華語漢字教學助教，為「${level}」學習者製作形近字／部件辨析對照卡與提示詞。
+目標字組：${chars}
+母語背景參考：${l1}
+
+請輸出：
+1. 【部件差異表】：逐字拆解關鍵筆畫或部件差異，並用一句話給出記憶口訣。
+2. 【對照例句卡】：每個字各 1 句高頻搭配詞與自然例句。
+3. 【3 題快問快答】：設計填空或改錯題，並附上簡短解析。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>

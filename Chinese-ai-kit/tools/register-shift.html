@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>語氣詞與禮貌度情境轉換器</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input, select, textarea { width: 100%; padding: 0.5rem; margin: 0.3rem 0 0.8rem; }
+    button { padding: 0.6rem 1.1rem; cursor: pointer; margin-right: 0.4rem; }
+    pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>語氣詞與禮貌度情境轉換器</h1>
+  <label>原始句子或表達意圖<input id="sentence" value="我明天沒辦法準時到，要晚一點。"></label>
+  <label>學習者程度
+    <select id="level">
+      <option>初級（A1–A2）</option>
+      <option selected>中級（B1）</option>
+      <option>中高級（B2）</option>
+    </select>
+  </label>
+  <label>特別想提醒的語氣詞／詞彙（可選）<input id="particles" value="啦、喔、嘛、呢、不好意思"></label>
+  <button onclick="make()">產生轉換提示詞</button>
+  <button onclick="copyPrompt()">複製</button>
+  <pre id="out"></pre>
+  <script>
+    function make() {
+      const sentence = document.getElementById('sentence').value.trim();
+      const level = document.getElementById('level').value;
+      const particles = document.getElementById('particles').value.trim();
+      document.getElementById('out').textContent =
+`請擔任華語語用教學助教，為「${level}」學習者將以下表達改寫成三種情境版本：
+原始句子／意圖：${sentence}
+參考語氣詞或禮貌詞：${particles}
+
+請輸出：
+1. 【朋友／同儕聊天】：自然口語、可適度使用語氣詞。
+2. 【課堂／師生溝通】：尊重、清楚、不失禮貌。
+3. 【職場／正式場合】：得體、委婉、避免過度口語。
+4. 【語用風險提醒】：指出哪種改寫若用錯對象可能顯得敷衍或太生硬，並附 1 句課堂練習題。`;
+    }
+    function copyPrompt() {
+      navigator.clipboard.writeText(document.getElementById('out').textContent);
+    }
+    make();
+  </script>
+</body>
+</html>
